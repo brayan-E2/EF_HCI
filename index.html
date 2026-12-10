@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plataforma interactiva para el Objetivo de Desarrollo Sostenible 6: Agua Limpia y Saneamiento." />
+  <title>ODS 6 | Agua Limpia y Saneamiento</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="brand">
+        <span class="ods-badge">6</span>
+        <span>ODS 6: Agua Limpia y Saneamiento</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#metas">Metas</a>
+        <a href="#calculadora">Calculadora Hídrica</a>
+        <a href="#simulador">Simulador de Ahorro</a>
+        <a href="#evaluacion">Diagnóstico ODS 6</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="tag">Agenda 2030 &bull; Naciones Unidas</span>
+          <h1>Garantizar la disponibilidad y gestión sostenible del agua para todos</h1>
+          <p>
+            El acceso al agua potable y al saneamiento es un derecho humano esencial. Explora métricas clave, audita tu consumo diario y simula el impacto real de optimizar el uso del recurso hídrico.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculadora" class="btn btn-primary">Calcular mi consumo</a>
+            <a href="#metas" class="btn btn-outline">Explorar metas</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong>2.200 M</strong>
+            <span>de personas carecen de servicios de agua potable gestionados de forma segura.</span>
+          </div>
+          <div class="stat-card">
+            <strong>3.500 M</strong>
+            <span>de personas no disponen de saneamiento gestionado de manera segura.</span>
+          </div>
+          <div class="stat-card">
+            <strong>100 L/día</strong>
+            <span>es el umbral referencial de la OMS para cubrir necesidades básicas por persona.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metas" class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <h2>Metas Estratégicas del ODS 6</h2>
+          <p>Indicadores operativos para la seguridad hídrica global al 2030.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="info-card">
+            <span class="meta-code">Meta 6.1</span>
+            <h3>Agua Potable Universal</h3>
+            <p>Lograr el acceso universal y equitativo al agua potable a un precio asequible para todos.</p>
+          </article>
+          <article class="info-card">
+            <span class="meta-code">Meta 6.2</span>
+            <h3>Saneamiento e Higiene</h3>
+            <p>Lograr el acceso a servicios de saneamiento e higiene adecuados y equitativos, poniendo fin a la defecación al aire libre.</p>
+          </article>
+          <article class="info-card">
+            <span class="meta-code">Meta 6.3</span>
+            <h3>Calidad del Agua</h3>
+            <p>Reducir la contaminación, eliminar el vertimiento y reducir a la mitad el porcentaje de aguas residuales sin tratar.</p>
+          </article>
+          <article class="info-card">
+            <span class="meta-code">Meta 6.4</span>
+            <h3>Eficiencia Hídrica</h3>
+            <p>Aumentar considerablemente el uso eficiente de los recursos hídricos en todos los sectores y asegurar la sostenibilidad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDAD 1: CALCULADORA DE CONSUMO HÍDRICO -->
+    <section id="calculadora" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="feature-pill">Funcionalidad 01</span>
+          <h2>Calculadora de Consumo Hídrico Diario</h2>
+          <p>Estima tu huella hídrica doméstica directa y compárala con el estándar recomendado por la OMS (100 L/persona/día).</p>
+        </div>
+
+        <div class="tool-layout">
+          <form id="waterCalcForm" class="panel form-panel">
+            <div class="input-group">
+              <label for="members">Integrantes en el hogar: <strong id="membersVal">3</strong></label>
+              <input type="range" id="members" min="1" max="10" value="3" />
+            </div>
+
+            <div class="input-group">
+              <label for="showerMin">Minutos de ducha diaria por persona: <strong id="showerMinVal">8</strong> min</label>
+              <input type="range" id="showerMin" min="2" max="25" value="8" />
+              <small>Caudal promedio estimado: 12 litros/minuto.</small>
+            </div>
+
+            <div class="input-group">
+              <label for="toiletUses">Descargas de inodoro por persona/día: <strong id="toiletUsesVal">5</strong></label>
+              <input type="range" id="toiletUses" min="1" max="12" value="5" />
+              <small>Tanque estándar estimado: 6 litros/descarga.</small>
+            </div>
+
+            <div class="input-group">
+              <label for="washLoads">Cargas de lavadora por semana (hogar): <strong id="washLoadsVal">4</strong></label>
+              <input type="range" id="washLoads" min="0" max="14" value="4" />
+              <small>Consumo promedio por ciclo: 65 litros.</small>
+            </div>
+
+            <div class="input-group">
+              <label for="dishMin">Minutos de grifo abierto en cocina/aseo por persona/día: <strong id="dishMinVal">6</strong> min</label>
+              <input type="range" id="dishMin" min="1" max="20" value="6" />
+              <small>Caudal promedio de grifo: 8 litros/minuto.</small>
+            </div>
+          </form>
+
+          <div class="panel result-panel" aria-live="polite">
+            <h3>Diagnóstico de Consumo</h3>
+            <div class="kpi-row">
+              <div class="kpi-box">
+                <span class="kpi-label">Por persona / día</span>
+                <strong class="kpi-value" id="perCapitaDaily">0 L</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Hogar / mes (30 días)</span>
+                <strong class="kpi-value" id="householdMonthly">0 m³</strong>
+              </div>
+            </div>
+
+            <div class="progress-wrapper">
+              <div class="progress-labels">
+                <span>0 L</span>
+                <span>Meta OMS: 100 L</span>
+                <span>250+ L</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="omsProgressBar"></div>
+              </div>
+            </div>
+
+            <div id="calcStatusBanner" class="status-banner status-optimal">
+              Calculando estado de eficiencia...
+            </div>
+
+            <ul class="breakdown-list" id="calcBreakdown"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDAD 2: SIMULADOR DE IMPACTO Y AHORRO -->
+    <section id="simulador" class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="feature-pill">Funcionalidad 02</span>
+          <h2>Simulador de Intervenciones de Ahorro</h2>
+          <p>Activa medidas técnicas y de hábito para proyectar el ahorro hídrico anual de tu hogar y su impacto acumulado en 1,000 hogares.</p>
+        </div>
+
+        <div class="tool-layout">
+          <div class="panel checklist-panel" id="actionsContainer">
+            <label class="action-item">
+              <input type="checkbox" class="sim-action" data-liters-day="36" data-cost-usd="15" checked />
+              <div class="action-info">
+                <strong>Reducir ducha a 5 minutos</strong>
+                <span>Ahorro estimado: 36 L/hogar/día &bull; Inversión: $0</span>
+              </div>
+            </label>
+
+            <label class="action-item">
+              <input type="checkbox" class="sim-action" data-liters-day="28" data-cost-usd="12" />
+              <div class="action-info">
+                <strong>Instalar aireadores economizadores en grifos</strong>
+                <span>Reduce caudal hasta en 40% (28 L/hogar/día) &bull; Inversión: ~$12</span>
+              </div>
+            </label>
+
+            <label class="action-item">
+              <input type="checkbox" class="sim-action" data-liters-day="30" data-cost-usd="25" />
+              <div class="action-info">
+                <strong>Sistema de doble descarga o botella en cisterna</strong>
+                <span>Ahorro estimado: 30 L/hogar/día &bull; Inversión: ~$25</span>
+              </div>
+            </label>
+
+            <label class="action-item">
+              <input type="checkbox" class="sim-action" data-liters-day="45" data-cost-usd="10" />
+              <div class="action-info">
+                <strong>Detección y reparación preventiva de microfugas</strong>
+                <span>Evita pérdidas continuas (45 L/hogar/día) &bull; Inversión: ~$10</span>
+              </div>
+            </label>
+
+            <label class="action-item">
+              <input type="checkbox" class="sim-action" data-liters-day="22" data-cost-usd="0" />
+              <div class="action-info">
+                <strong>Reutilización de aguas grises de enjuague</strong>
+                <span>Para riego y limpieza de exteriores (22 L/hogar/día) &bull; Inversión: $0</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="panel result-panel" aria-live="polite">
+            <h3>Proyección Anual de Impacto</h3>
+            <div class="kpi-row">
+              <div class="kpi-box">
+                <span class="kpi-label">Ahorro anual (Tu hogar)</span>
+                <strong class="kpi-value" id="annualHouseholdSave">0 L</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Escala 1,000 hogares</span>
+                <strong class="kpi-value" id="communitySave">0 m³</strong>
+              </div>
+            </div>
+
+            <div class="equivalence-cards">
+              <div class="eq-card">
+                <strong id="eqPeopleDays">0</strong>
+                <span>Días de agua potable básica (100 L/día) cubiertos para 1 persona al año.</span>
+              </div>
+              <div class="eq-card">
+                <strong id="eqPools">0.00</strong>
+                <span>Piscinas olímpicas (2,500 m³) conservadas si 1,000 hogares adoptan estas medidas.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDAD 3: EVALUACIÓN / TRIVIA TÉCNICA ODS 6 -->
+    <section id="evaluacion" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="feature-pill">Funcionalidad 03</span>
+          <h2>Evaluación de Cultura Hídrica y ODS 6</h2>
+          <p>Pon a prueba tus conocimientos técnicos sobre gestión del agua, saneamiento y metas internacionales.</p>
+        </div>
+
+        <div class="quiz-box panel" id="quizContainer">
+          <div class="quiz-header">
+            <span id="quizProgress">Pregunta 1 de 5</span>
+            <span id="quizScoreBadge">Puntaje: 0</span>
+          </div>
+          <h3 id="quizQuestion">Cargando pregunta...</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback hidden" id="quizFeedback"></div>
+          <div class="quiz-controls">
+            <button type="button" class="btn btn-primary hidden" id="nextQuestionBtn">Siguiente pregunta</button>
+            <button type="button" class="btn btn-outline hidden" id="restartQuizBtn">Reiniciar evaluación</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p><strong>ODS 6 &bull; Agua Limpia y Saneamiento</strong> — Plataforma educativa e interactiva.</p>
+      <p class="footer-note">Datos referenciales basados en informes de ONU-Agua y la Organización Mundial de la Salud (OMS).</p>
+    </div>
+  </footer>
+
+  <script src="js/calculator.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
